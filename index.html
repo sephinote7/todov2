@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css"
+      integrity="sha512-2bBQCjcnw658Lho4nlXJcc6WkV/UxpE/sAokbXPxQNGqmNdQrWqtw26Ns9kFF/yG792pKR1Sx8/Y1Lf1XN4GKA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        background-image: url(rainbowbono.jpg);
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+
+      ul,
+      li {
+        list-style: none;
+      }
+      a {
+        display: block;
+      }
+      .list ul:hover {
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- header -->
+    <header class="row">
+      <h1
+        class="col-md-8 offset-md-2 text-center py-4 px-5 mt-3 mb-3 border border-notice bg-secondary rounded-5 text-white"
+      >
+        TO DO LIST
+      </h1>
+    </header>
+
+    <!-- inputbox -->
+    <div
+      class="col col-md-8 offset-md-2 d-flex gap-3 align-items-center justify-content-between"
+    >
+      <input
+        type="text"
+        placeholder="Insert List"
+        class="input form-control rounded-5 py-2"
+        value=""
+      />
+      <div class="addbtn btn btn-md btn-primary">ADD</div>
+    </div>
+
+    <!-- list -->
+    <div class="list row mt-3">
+      <ul
+        class="col col-md-8 offset-md-2 border border-notice bg-danger rounded-4 py-2 px-3 text-white d-flex gap-2 align-items-center"
+      >
+        <i class="fa-solid fa-square"></i>
+        <i class="fa-solid fa-square-check"></i>
+        <li>java</li>
+        <div class="ms-auto gap-3">
+          <div class="btn btm-md border border-notice">
+            <i class="fa-solid fa-pencil"></i>
+          </div>
+          <div class="btn btm-md border border-notice">
+            <i class="fa-solid fa-trash"></i>
+          </div>
+        </div>
+      </ul>
+      <ul
+        class="col col-md-8 offset-md-2 border border-notice bg-danger rounded-4 py-2 px-3 text-white d-flex gap-2 align-items-center"
+      >
+        <i class="fa-solid fa-square"></i>
+        <i class="fa-solid fa-square-check"></i>
+        <li>java</li>
+        <div class="ms-auto gap-3">
+          <div class="btn btm-md border border-notice">
+            <i class="fa-solid fa-pencil"></i>
+          </div>
+          <div class="btn btm-md border border-notice">
+            <i class="fa-solid fa-trash"></i>
+          </div>
+        </div>
+      </ul>
+      <ul
+        class="col col-md-8 offset-md-2 border border-notice bg-danger rounded-4 py-2 px-3 text-white d-flex gap-2 align-items-center"
+      >
+        <i class="fa-solid fa-square"></i>
+        <i class="fa-solid fa-square-check"></i>
+        <li>java</li>
+        <div class="ms-auto gap-3">
+          <div class="btn btm-md border border-notice">
+            <i class="fa-solid fa-pencil"></i>
+          </div>
+          <div class="btn btm-md border border-notice">
+            <i class="fa-solid fa-trash"></i>
+          </div>
+        </div>
+      </ul>
+    </div>
+
+    <!-- footer / delete -->
+    <footer class="position-absolute bottom-0 col col-md-8 offset-md-2 mb-3">
+      <div
+        class="text-center text-white py-2"
+        style="
+          text-shadow: -2px 0px black, 0px -2px black, 2px 0px black,
+            0px 2px black;
+        "
+      >
+        You Did 1/4
+      </div>
+      <div
+        class="btn btn-md btn-danger border border-notice rounded-5 col col-md-8 offset-md-2"
+      >
+        Delete All
+      </div>
+      <img
+        class="position-absolute bottom-0 end-0"
+        style="width: 70px; height: 70px"
+        src="irem.gif"
+        alt="irem"
+      />
+    </footer>
+
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.bundle.min.js"
+      integrity="sha512-HvOjJrdwNpDbkGJIG2ZNqDlVqMo77qbs4Me4cah0HoDrfhrbA+8SBlZn1KrvAQw7cILLPFJvdwIgphzQmMm+Pw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+
+    <script>
+      let todoList = '';
+
+      const inputElem = document.querySelector('.input');
+      const addBtnElem = document.querySelector('.addBtn');
+
+      //   create
+    </script>
+  </body>
+</html>
