@@ -62,16 +62,20 @@
         class="input form-control rounded-5 py-2"
         value=""
       />
-      <div class="addbtn btn btn-md btn-primary">ADD</div>
+      <div class="addbtn btn btn-md btn-primary" onclick="pushList()">ADD</div>
     </div>
 
     <!-- list -->
     <div class="list row mt-3">
-      <ul
+      <!-- <ul
         class="col col-md-8 offset-md-2 border border-notice bg-danger rounded-4 py-2 px-3 text-white d-flex gap-2 align-items-center"
       >
-        <i class="fa-solid fa-square"></i>
-        <i class="fa-solid fa-square-check"></i>
+        <li>
+          <i class="fa-solid fa-square"></i>
+        </li>
+        <li>
+          <i class="fa-solid fa-square-check"></i>
+        </li>
         <li>java</li>
         <div class="ms-auto gap-3">
           <div class="btn btm-md border border-notice">
@@ -81,37 +85,7 @@
             <i class="fa-solid fa-trash"></i>
           </div>
         </div>
-      </ul>
-      <ul
-        class="col col-md-8 offset-md-2 border border-notice bg-danger rounded-4 py-2 px-3 text-white d-flex gap-2 align-items-center"
-      >
-        <i class="fa-solid fa-square"></i>
-        <i class="fa-solid fa-square-check"></i>
-        <li>java</li>
-        <div class="ms-auto gap-3">
-          <div class="btn btm-md border border-notice">
-            <i class="fa-solid fa-pencil"></i>
-          </div>
-          <div class="btn btm-md border border-notice">
-            <i class="fa-solid fa-trash"></i>
-          </div>
-        </div>
-      </ul>
-      <ul
-        class="col col-md-8 offset-md-2 border border-notice bg-danger rounded-4 py-2 px-3 text-white d-flex gap-2 align-items-center"
-      >
-        <i class="fa-solid fa-square"></i>
-        <i class="fa-solid fa-square-check"></i>
-        <li>java</li>
-        <div class="ms-auto gap-3">
-          <div class="btn btm-md border border-notice">
-            <i class="fa-solid fa-pencil"></i>
-          </div>
-          <div class="btn btm-md border border-notice">
-            <i class="fa-solid fa-trash"></i>
-          </div>
-        </div>
-      </ul>
+      </ul> -->
     </div>
 
     <!-- footer / delete -->
@@ -127,6 +101,7 @@
       </div>
       <div
         class="btn btn-md btn-danger border border-notice rounded-5 col col-md-8 offset-md-2"
+        onclick="delAll()"
       >
         Delete All
       </div>
@@ -146,12 +121,94 @@
     ></script>
 
     <script>
-      let todoList = '';
+      let todoList = [];
 
       const inputElem = document.querySelector('.input');
       const addBtnElem = document.querySelector('.addBtn');
-
+      const listElem = document.querySelector('.list');
+      const innerTodoElem = document.querySelector('.innerTodo');
       //   create
+      function pushList() {
+        if (inputElem.value != '') {
+          let addValue = inputElem.value;
+          todoList.push({ todo: addValue, check: false });
+          inputElem.value = '';
+          showList();
+        } else {
+          alert('add your to do list');
+        }
+      }
+
+      // read
+      function showList() {
+        listTxt = '';
+        todoList.forEach((item, i) => {
+          listTxt += `
+                        <ul
+                      class="col col-md-8 offset-md-2 border border-notice `;
+
+          if (todoList[i].check) {
+            listTxt += ` bg-success `;
+          } else {
+            listTxt += ` bg-danger `;
+          }
+
+          listTxt += ` rounded-4 py-2 px-3 text-white d-flex gap-2 align-items-center"
+                     onclick='checkBox(${i})'>`;
+          if (todoList[i].check) {
+            listTxt += `
+                      <li>
+                        <i class="fa-solid fa-square-check"'></i>
+                      </li>
+                      <li class="text-decoration-line-through">${item.todo}</li>`;
+          } else {
+            listTxt += `
+                        <li>
+                        <i class="fa-solid fa-square")'></i>
+                      </li>
+                      <li class="">${item.todo}</li>`;
+          }
+
+          listTxt += `<div class="ms-auto gap-3">
+                        <div class="btn btm-md border border-notice">
+                          <i class="fa-solid fa-pencil" onclick="modi(${i})"></i>
+                        </div>
+                        <div class="btn btm-md border border-notice" onclick = "delAlone(${i})">
+                          <i class="fa-solid fa-trash"></i>
+                        </div>
+                      </div>
+                    </ul>
+      `;
+        });
+        listElem.innerHTML = listTxt;
+      }
+      showList();
+
+      // update
+      function modi(index) {
+        innerTodoElem.style.display = 'none';
+        // showList();
+      }
+
+      // check
+      function checkBox(index) {
+        todoList[index].check = !todoList[index].check;
+        showList();
+      }
+
+      // delete
+
+      // delAlone
+      function delAlone(index) {
+        todoList.splice(index, 1);
+        showList();
+      }
+
+      // delAll
+      function delAll() {
+        todoList = [];
+        showList();
+      }
     </script>
   </body>
 </html>
